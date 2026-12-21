@@ -41,7 +41,82 @@
 ### Step 14: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+void validateDate()
+{
+    int dd, mm, yy;
+    int days;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    if (yy < 1900 || yy > 9999)
+    {
+        printf("Year is not valid");
+        return;
+    }
+
+    if (mm < 1 || mm > 12)
+    {
+        printf("Month is not valid");
+        return;
+    }
+
+    switch (mm)
+    {
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+            days = 31;
+            break;
+
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            days = 30;
+            break;
+
+        case 2:
+            if ((yy % 400 == 0) ||
+                (yy % 4 == 0 && yy % 100 != 0))
+            {
+                days = 29;
+            }
+            else
+            {
+                days = 28;
+            }
+            break;
+    }
+
+    if (dd >= 1 && dd <= days)
+    {
+        printf("Date is valid.");
+    }
+    else
+    {
+        printf("Date is invalid.");
+    }
+}
+
+int main()
+{
+    validateDate();
+
+    return 0;
+}
+
+
 # Output:
+Enter date (DD/MM/YYYY): 29/02/2024
+Date is valid.
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +164,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+// Function to find maximum
+int max(int a, int b)
+{
+    if (a > b)
+        return a;
+    else
+        return b;
+}
+
+// Function to find minimum
+int min(int a, int b)
+{
+    if (a < b)
+        return a;
+    else
+        return b;
+}
+
+int main()
+{
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum value = %d\n", maximum);
+    printf("Minimum value = %d\n", minimum);
+
+    return 0;
+}
+
 # Output:
+Enter two numbers: 25 10
+Maximum value = 25
+Minimum value = 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +252,62 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+
+#include <stdio.h>
+
+// Function prototypes
+float celtof();
+float ftocel();
+
+int main()
+{
+    float fahrenheit, celsius;
+
+    // Celsius to Fahrenheit
+    fahrenheit = celtof();
+    printf("Temperature in Fahrenheit = %.2f\n",
+           fahrenheit);
+
+    // Fahrenheit to Celsius
+    celsius = ftocel();
+    printf("Temperature in Celsius = %.2f\n",
+           celsius);
+
+    return 0;
+}
+
+// Function to convert Celsius to Fahrenheit
+float celtof()
+{
+    float C, F;
+
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+
+    F = (C * 9 / 5) + 32;
+
+    return F;
+}
+
+// Function to convert Fahrenheit to Celsius
+float ftocel()
+{
+    float f, celsius;
+
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+
+    celsius = (f - 32) * 5 / 9;
+
+    return celsius;
+}
+
 # Output:
+Enter the temperature in Celsius: 100
+Temperature in Fahrenheit = 212.00
+
+Enter the temperature in Fahrenheit: 98.6
+Temperature in Celsius = 37.00
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -145,7 +315,8 @@ Thus, the program was implemented and executed successfully, and the required ou
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
 # IAPR-4- Module 4 - FoC
 # Ex.No:19
-  Build a C program to print the elements of a given 4×4 matrix in spiral order starting from the top-left element and moving clockwise,using a user-defined parameterized function without return spiralPrint().
+
+# Program:  Build a C program to print the elements of a given 4×4 matrix in spiral order starting from the top-left element and moving clockwise,using a user-defined parameterized function without return spiralPrint().
 # Date : 
 # Aim:
  To build a C program to display the elements of a 2D array in spiral form, traversing the outer elements first and then moving inward in a clockwise direction, using a user-defined parameterized function without return spiralPrint().
@@ -184,8 +355,93 @@ Thus, the program was implemented and executed successfully, and the required ou
 - Call `spiralPrint(R, C, a)` to print the elements in spiral order.
 ### Step 7: 
   Stop
-# Program:
+  ## PROGRAM:
+  
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+// Function to print matrix in spiral order
+void spiralPrint(int m, int n, int a[R][C])
+{
+    int k = 0, l = 0;
+    int i;
+
+    while (k < m && l < n)
+    {
+        // Print top row
+        for (i = l; i < n; i++)
+        {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        // Print last column
+        for (i = k; i < m; i++)
+        {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        // Print bottom row
+        if (k < m)
+        {
+            for (i = n - 1; i >= l; i--)
+            {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        // Print first column
+        if (l < n)
+        {
+            for (i = m - 1; i >= k; i--)
+            {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+}
+
+int main()
+{
+    int a[R][C] = {
+        {1,  2,  3,  4},
+        {5,  6,  7,  8},
+        {9, 10, 11, 12},
+        {13,14, 15, 16}
+    };
+
+    printf("The given matrix is:\n");
+
+    for (int i = 0; i < R; i++)
+    {
+        for (int j = 0; j < C; j++)
+        {
+            printf("%d\t", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nSpiral order:\n");
+
+    spiralPrint(R, C, a);
+
+    return 0;
+}
+
 # Output:
+The given matrix is:
+1       2       3       4
+5       6       7       8
+9       10      11      12
+13      14      15      16
+
+Spiral order:
+1 2 3 4 8 12 16 15 14 13 9 5 6 7 11 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +476,54 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void convertFirstCLastC(char str[])
+{
+    int len, i;
+
+    len = strlen(str);
+
+    if (len == 0)
+        return;
+
+    // Convert first character to uppercase
+    str[0] = toupper((unsigned char)str[0]);
+
+    // Convert characters before and after spaces
+    for (i = 1; i < len - 1; i++)
+    {
+        if (str[i] == ' ')
+        {
+            str[i - 1] = toupper((unsigned char)str[i - 1]);
+            str[i + 1] = toupper((unsigned char)str[i + 1]);
+        }
+    }
+
+    // Convert last character to uppercase
+    str[len - 1] = toupper((unsigned char)str[len - 1]);
+}
+
+int main()
+{
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s", str);
+
+    return 0;
+}
+
 # Output:
+Enter a string: hello world programming
+Modified string: HellO WorlD ProgramminG
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
